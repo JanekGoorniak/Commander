@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <iostream>
 #include <string>
 #include <map>
 
@@ -33,9 +34,11 @@ void commander::execute(string command, string args)
 
 void commander::readCommand()
 {
-    char command[256], args[256];
-    //printf("> ");
-    scanf("%255s %255s", command, args);
+    char command[256];
+    string args;
+    printf("> ");
+    scanf("%255s ", command);
+    getline(cin, args);
     this->execute(command, args);
 }
 
@@ -46,7 +49,7 @@ void quit(string args)
 
 void echo(string args)
 {
-    printf("%s\n", args.c_str());
+    cout<<args<<"\n";
 }
 
 int main()
